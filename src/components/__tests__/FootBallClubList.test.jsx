@@ -17,9 +17,9 @@ vi.mock("../Club.jsx", () => ({
 }));
 
 const fakeClubs = [
-  { name: "hjk", stadium: "toolo", nickName: "ylpeys", id: 0 },
-  { name: "kups", stadium: "kuopio", nickName: "mahti", id: 1 },
-  { name: "tps", stadium: "turku", nickName: "hunajata", id: 2 },
+  { name: "hjk", stadium: "toolo", trophies: 24, nickName: "ylpeys", id: 0 },
+  { name: "kups", stadium: "kuopio", trophies: 15, nickName: "mahti", id: 1 },
+  { name: "tps", stadium: "turku", trophies: 8, nickName: "hunajata", id: 2 },
 ];
 
 describe("FootballClubList Component", () => {
