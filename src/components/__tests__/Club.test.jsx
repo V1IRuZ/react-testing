@@ -4,10 +4,10 @@ import Club from "../Club";
 import userEvent from "@testing-library/user-event";
 
 const fakeClub = {
-  name: "hjk",
-  stadium: "toolo",
+  name: "Fake fc",
+  stadium: "stadium123",
   trophies: 24,
-  nickName: "ylpeys",
+  nickName: "ballers",
   id: 0,
 };
 
@@ -18,9 +18,10 @@ describe("Club component", () => {
   it("renders component with data", () => {
     render(<Club isFavorite={isFavorite} club={fakeClub} onClick={onClick} />);
 
-    expect(screen.getByText("hjk 😍️")).toBeInTheDocument();
-    expect(screen.getByText(/stadium: toolo/i)).toBeInTheDocument();
-    expect(screen.getByText(/nick name: ylpeys/i)).toBeInTheDocument();
+    expect(screen.getByText("Fake fc 😍️")).toBeInTheDocument();
+    expect(screen.getByText(/stadium: stadium123/i)).toBeInTheDocument();
+    expect(screen.getByText(/trophies: 24/i)).toBeInTheDocument();
+    expect(screen.getByText(/nick name: ballers/i)).toBeInTheDocument();
   });
 
   it("calls the the button", async () => {
@@ -46,6 +47,6 @@ describe("Club component", () => {
     render(<Club isFavorite={isFavorite} club={fakeClub} onClick={onClick} />);
 
     expect(screen.queryByTestId("favorite-li")).not.toHaveClass("favorite");
-    expect(screen.queryByText("hjk 😍️")).not.toBeInTheDocument();
+    expect(screen.queryByText("Fake fc 😍️")).not.toBeInTheDocument();
   });
 });
